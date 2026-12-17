@@ -2,6 +2,7 @@
     // Controls marked data-js-only stay hidden until this class is set (see styles.css).
     document.documentElement.classList.add('js');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const easeOut = getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim();
 
     // Segmented switches: a button sets data-state on the nearest [data-state] scope, and CSS shows the
     // scope's matching [data-when] parts.
@@ -62,47 +63,67 @@
     const setupHero = () => {
         const compare = document.querySelector('[data-compare]');
         const range = compare.querySelector('input[type="range"]');
-        const images = [...compare.querySelectorAll('img')];
-        const setSplit = (value) => {
-            const [left, right] = compare.dataset.compareLabels.split('|');
+        const group = compare.closest('[data-state]').querySelector('[data-switch]');
+        let label = group.querySelector('[aria-pressed="true"]').dataset.label;
+        let slide;
+        const setSplit = () => {
+            const value = range.value;
             compare.style.setProperty('--split', `${value}%`);
-            range.setAttribute('aria-valuetext', `${left} ${value}%, ${right} ${100 - value}%`);
+            range.setAttribute('aria-valuetext', `RGB ${value}%, ${label} ${100 - value}%`);
         };
         const intro = () => {
+            slide?.cancel();
             if (!reduceMotion.matches) {
-                compare.classList.remove('is-intro');
-                void compare.offsetWidth;
-                compare.classList.add('is-intro');
+                slide = compare.animate({'--split': ['100%', '50%']}, {
+                    duration: 1500, delay: 250, easing: easeOut, fill: 'backwards',
+                });
             }
         };
 
         drawTokens(compare.querySelector('[data-box]'));
-        setSplit(range.value);
+        setSplit();
         range.addEventListener('input', () => {
-            compare.classList.remove('is-intro');
-            setSplit(range.value);
+            slide?.cancel();
+            setSplit();
         });
-        compare.addEventListener('animationend', () => compare.classList.remove('is-intro'));
-
-        // Each switch resets the divider and slides the new view in, like the first load.
-        bindSwitch(compare.closest('[data-state]').querySelector('[data-switch]'), (button) => {
-            compare.dataset.compareLabels = button.dataset.labels;
+        bindSwitch(group, (button) => {
+            label = button.dataset.label;
             range.value = 50;
-            setSplit(50);
+            setSplit();
             intro();
         });
 
-        const loaded = images.map((img) => img.complete ? Promise.resolve() : new Promise((resolve) => {
-            img.addEventListener('load', resolve, {once: true});
-            img.addEventListener('error', resolve, {once: true});
-        }));
-        Promise.all(loaded).then(intro);
+        const images = [...compare.querySelectorAll('img')];
+        Promise.allSettled(images.map((image) => image.decode())).then(() => {
+            if (!slide && range.value === '50') intro();
+        });
     };
 
-    // Results chart: switch metric, and slide the marks from Base once the chart is in view.
+    // Each table body contains a tracker heading and its three training settings.
     const setupChart = () => {
         const chart = document.querySelector('[data-chart]');
-        bindSwitch(chart.querySelector('[data-switch]'));
+        const list = chart.querySelector('.chart-rows');
+        const template = chart.querySelector('template');
+        const groups = document.querySelector('.results-table').tBodies;
+        const plots = Array.from(groups, (group, index) => {
+            const [heading, base, wildlife, ours] = group.rows;
+            const row = template.content.firstElementChild.cloneNode(true);
+            row.style.setProperty('--i', index);
+            row.querySelector('.chart-name').textContent = heading.querySelector('strong').textContent;
+            list.append(row);
+            return {row, base, wildlife, ours};
+        });
+        const setMetric = () => {
+            const column = chart.dataset.state === 'auc' ? 1 : 2;
+            for (const {row, base, wildlife, ours} of plots) {
+                row.style.setProperty('--base', base.cells[column].textContent);
+                row.style.setProperty('--wl', wildlife.cells[column].textContent);
+                row.style.setProperty('--ours', ours.cells[column].textContent);
+                row.querySelector('.chart-value').textContent = ours.cells[column].textContent;
+            }
+        };
+        setMetric();
+        bindSwitch(chart.querySelector('[data-switch]'), setMetric);
         if (reduceMotion.matches) {
             return;
         }
@@ -119,7 +140,7 @@
     // Gallery: open frames in a dialog, with previous/next and arrow keys.
     const setupViewer = () => {
         const viewer = document.querySelector('[data-viewer]');
-        const frames = [...document.querySelectorAll('[data-frame]')];
+        const frames = [...document.querySelectorAll('.sheet a')];
         const img = viewer.querySelector('[data-viewer-img]');
         const title = viewer.querySelector('[data-viewer-title]');
         const count = viewer.querySelector('[data-viewer-count]');
@@ -129,11 +150,11 @@
         const show = (next, step = 0) => {
             index = (next + frames.length) % frames.length;
             const frame = frames[index];
-            if (step) {
-                img.style.setProperty('--swap-from', `${step * 32}px`);
-                img.classList.remove('is-swapping');
-                void img.offsetWidth;
-                img.classList.add('is-swapping');
+            if (step && !reduceMotion.matches) {
+                img.animate([
+                    {opacity: 0, transform: `translateX(${step * 32}px)`},
+                    {opacity: 1, transform: 'translateX(0)'},
+                ], {duration: 280, easing: easeOut});
             }
             // Show the cached thumbnail at once, then swap in the full frame when it arrives.
             img.src = frame.querySelector('img').src;
@@ -144,8 +165,9 @@
                 }
             }, {once: true});
             full.src = frame.href;
-            img.alt = `${frame.dataset.frame} frame from Wildlife-LT`;
-            title.textContent = frame.dataset.frame;
+            const name = frame.textContent.trim();
+            img.alt = `${name} frame from Wildlife-LT`;
+            title.textContent = name;
             count.textContent = `${index + 1} of ${frames.length}`;
         };
 
@@ -163,7 +185,6 @@
         viewer.querySelector('[data-viewer-prev]').addEventListener('click', () => show(index - 1, -1));
         viewer.querySelector('[data-viewer-next]').addEventListener('click', () => show(index + 1, 1));
         viewer.querySelector('[data-viewer-close]').addEventListener('click', () => viewer.close());
-        img.addEventListener('animationend', () => img.classList.remove('is-swapping'));
         viewer.addEventListener('keydown', (event) => {
             if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
                 event.preventDefault();
@@ -222,12 +243,10 @@
         const updateCurrent = () => {
             ticking = false;
             const offset = header.offsetHeight + 32;
-            let next = null;
-            links.forEach(({link, target}) => {
-                if (target.getBoundingClientRect().top - offset <= 0) {
-                    next = link;
-                }
-            });
+            // A short final section may never reach the top of the viewport.
+            const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+            const next = atEnd ? links.at(-1).link
+                : links.findLast(({target}) => target.getBoundingClientRect().top <= offset)?.link;
             if (next === current) {
                 return;
             }
@@ -242,12 +261,14 @@
             }
         };
 
-        window.addEventListener('scroll', () => {
+        const scheduleUpdate = () => {
             if (!ticking) {
                 ticking = true;
                 requestAnimationFrame(updateCurrent);
             }
-        }, {passive: true});
+        };
+        window.addEventListener('scroll', scheduleUpdate, {passive: true});
+        window.addEventListener('resize', scheduleUpdate);
         updateCurrent();
     };
 

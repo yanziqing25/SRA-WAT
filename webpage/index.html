@@ -3,11 +3,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="SRA-WAT: training-time structure- and region-aware domain adaptation for wild animal tracking, with the Wildlife-LT dataset and results across nine trackers on WATB.">
+    <meta name="description"
+          content="SRA-WAT: training-time structure- and region-aware domain adaptation for wild animal tracking, with the Wildlife-LT dataset and results across nine trackers on WATB.">
     <meta name="theme-color" content="#FAFAF8">
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="apple-touch-icon" href="assets/icon.png">
     <title>Toward a General Structure- and Region-Aware Domain Adaptation Framework for Wild Animal Tracking</title>
+    <meta name="citation_title"
+          content="Toward a General Structure- and Region-Aware Domain Adaptation Framework for Wild Animal Tracking">
+    <meta name="citation_author" content="Ziqing Yan">
+    <meta name="citation_author" content="Fasheng Wang">
+    <meta name="citation_author" content="Mengyin Wang">
+    <meta name="citation_author" content="Zhan Shi">
+    <meta name="citation_author" content="Fangmei Chen">
+    <meta name="citation_author" content="Haojie Li">
+    <meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence">
+    <meta name="citation_publication_date" content="2027">
+    <meta name="citation_pdf_url" content="https://yanziqing25.github.io/SRA-WAT/sra-wat-aaai27.pdf">
     <script src="https://cdn.jsdelivr.net/npm/hyphenopoly@6.1.0/min/Hyphenopoly_Loader.js"
             integrity="sha256-QNzTgpBSL71+jbFIEPo813tBgTa8UxZevko4CGD1yts=" crossorigin="anonymous"></script>
     <script>
@@ -18,13 +30,14 @@
             setup: {
                 CORScredentials: "omit",
                 hide: "element",
-                selectors: {".prose p, .notes-list p, .hero-summary, .glossary-intro": {}}
+                selectors: {".prose p:not(#paper-abstract), .notes-list p, .hero-summary": {}}
             }
         });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script src="main.js" defer></script>
 </head>
@@ -49,31 +62,38 @@
 <main id="main">
     <section class="hero" id="paper" aria-labelledby="title">
         <div class="container">
-            <h1 id="title">Toward a General Structure- and Region-Aware Domain Adaptation Framework for Wild Animal Tracking</h1>
+            <h1 id="title">Toward a General Structure- and Region-Aware Domain Adaptation Framework for Wild Animal
+                Tracking</h1>
             <div class="hero-body" data-state="scah">
-                <div class="hero-text">
+                <div>
                     <p class="authors">
-                        <span>Ziqing Yan</span>,
-                        <span>Fasheng Wang<sup aria-hidden="true">*</sup><span class="visually-hidden"> (corresponding author)</span></span>,
-                        <span>Mengyin Wang</span>,
-                        <span>Zhan Shi</span>,
-                        <span>Fangmei Chen</span>,
-                        <span>Haojie Li</span>
+                        <span>Ziqing Yan<sup>1</sup></span>,
+                        <span>Fasheng Wang<sup>1<span aria-hidden="true">*</span></sup><span class="visually-hidden"> (corresponding author)</span></span>,
+                        <span>Mengyin Wang<sup>1</sup></span>,
+                        <span>Zhan Shi<sup>1</sup></span>,
+                        <span>Fangmei Chen<sup>1</sup></span>,
+                        <span>Haojie Li<sup>2</sup></span>
+                    </p>
+                    <p class="author-note">
+                        <sup>1</sup> Dalian Minzu University, Dalian China<br>
+                        <sup>2</sup> Shandong University of Science and Technology, Qingdao China
                     </p>
                     <p class="author-note" aria-hidden="true">* Corresponding author</p>
+                    <p class="author-note"><a href="https://aaai.org/conference/aaai/aaai-27/">AAAI-27</a></p>
                     <p class="hero-summary">
-                        SRA-WAT is a tracker-agnostic, training-only domain adaptation framework for wild animal tracking. Its
-                        two alignment modules are removed after training, so the base tracker keeps its parameters, FLOPs and
-                        FPS.
+                        SRA-WAT is a tracker-agnostic domain adaptation framework for wild animal tracking. Its two
+                        alignment modules run only during training, leaving the tracker’s inference pipeline,
+                        parameter count, FLOPs, and frame rate unchanged.
                     </p>
                     <div class="button-row">
-                        <a class="button button-primary" href="#paper">
+                        <a class="button button-primary" href="sra-wat-aaai27.pdf" type="application/pdf">
                             <svg class="button-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false">
                                 <path d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l80 0 0-112c0-35.3 28.7-64 64-64l176 0 0-165.5c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM240 380c-11 0-20 9-20 20l0 128c0 11 9 20 20 20s20-9 20-20l0-28 12 0c33.1 0 60-26.9 60-60s-26.9-60-60-60l-32 0zm32 80l-12 0 0-40 12 0c11 0 20 9 20 20s-9 20-20 20zm96-80c-11 0-20 9-20 20l0 128c0 11 9 20 20 20l32 0c28.7 0 52-23.3 52-52l0-64c0-28.7-23.3-52-52-52l-32 0zm20 128l0-88 12 0c6.6 0 12 5.4 12 12l0 64c0 6.6-5.4 12-12 12l-12 0zm88-108l0 128c0 11 9 20 20 20s20-9 20-20l0-44 28 0c11 0 20-9 20-20s-9-20-20-20l-28 0 0-24 28 0c11 0 20-9 20-20s-9-20-20-20l-48 0c-11 0-20 9-20 20z"/>
                             </svg>
-                            Paper
+                            Paper (PDF)
                         </a>
-                        <a class="button" href="https://github.com/yanziqing25/SRA-WAT" target="_blank" rel="noopener noreferrer">
+                        <a class="button" href="https://github.com/yanziqing25/SRA-WAT" target="_blank"
+                           rel="noopener noreferrer">
                             <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                                 <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
                             </svg>
@@ -86,10 +106,37 @@
                             Wildlife-LT
                         </a>
                     </div>
+                    <div class="hero-controls" data-js-only>
+                        <div class="chart-switch" role="group" aria-label="View on the right of the divider"
+                             data-switch>
+                            <button type="button" value="scah" data-label="Scharr" aria-pressed="true">
+                                <span class="tab-question">Where to align</span>
+                                <span class="tab-name">SCAH</span>
+                                <svg class="tab-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                                    <rect x="0.5" y="0.5" width="47" height="47" fill="none" stroke="currentColor"
+                                          stroke-opacity="0.3"/>
+                                    <path d="M24 10A14 14 0 0 0 24 38Z" fill="currentColor" fill-opacity="0.35"/>
+                                    <path d="M24 10A14 14 0 0 1 24 38" fill="none" stroke="currentColor"
+                                          stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M24 5V43" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </button>
+                            <button type="button" value="rgta" data-label="Token regions" aria-pressed="false">
+                                <span class="tab-question">What to align</span>
+                                <span class="tab-name">RGTA</span>
+                                <svg class="tab-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                                    <path class="tab-icon-bd" d="M0 0H48V48H0ZM12 12H36V36H12Z" fill-rule="evenodd"/>
+                                    <path class="tab-icon-fg" d="M12 12H36V36H12Z"/>
+                                    <path d="M12 0V48M24 0V48M36 0V48M0 12H48M0 24H48M0 36H48" stroke="#FFFFFF"
+                                          stroke-width="1.5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <figure class="compare" aria-describedby="hero-caption">
-                    <div class="compare-frame" data-compare data-compare-labels="RGB|Scharr">
+                <figure class="compare">
+                    <div class="compare-frame" data-compare>
                         <div class="compare-layer compare-layer-rgb">
                             <img src="assets/dataset/kangaroo.jpg" width="1920" height="1080" fetchpriority="high"
                                  alt="Three kangaroos standing on dry grass in front of dark bushland, a frame from Wildlife-LT.">
@@ -102,37 +149,33 @@
                         </div>
                         <div class="compare-layer compare-layer-edge" data-when="rgta">
                             <img src="assets/dataset/kangaroo.jpg" width="1920" height="1080" alt="">
-                            <svg class="token-map" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice" role="img"
-                             aria-label="The same frame with RGTA's 16 by 16 search tokens around the kangaroo: foreground tokens over its box, a one-token boundary ring around them, and background tokens elsewhere."
-                             data-box="1310 488 402 480"></svg>
+                            <svg class="token-map" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice"
+                                 role="img"
+                                 aria-label="RGTA search grid. Green marks the foreground, yellow marks its one-token boundary, and the remaining search tokens form the background."
+                                 data-box="1310 488 402 480"></svg>
                             <span class="compare-tag" aria-hidden="true">Token regions</span>
                         </div>
-                        <label class="visually-hidden" for="compare-range">Divider between the RGB frame and the view on its right</label>
-                        <input class="compare-range" id="compare-range" type="range" min="0" max="100" step="1" value="50" data-js-only>
+                        <label class="visually-hidden" for="compare-range">Divider between the RGB frame and the view on
+                            its right</label>
+                        <input class="compare-range" id="compare-range" type="range" min="0" max="100" step="1"
+                               value="50" data-js-only>
                         <span class="compare-seam" aria-hidden="true">
                             <span class="compare-handle" data-js-only>
                                 <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
-                                    <path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor"
+                                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
                         </span>
                     </div>
+                    <figcaption class="hero-caption">
+                        <span data-when="scah">The Scharr gradient magnitude highlights animal contours and target-background transitions.
+                            SCAH uses it alongside horizontal and vertical gradients during training.</span>
+                        <span data-when="rgta">RGTA separates foreground (green), boundary (yellow), and background tokens.
+                            The shaded area lies outside the search region.</span>
+                        <span data-js-only>Drag the divider to compare the two views.</span>
+                    </figcaption>
                 </figure>
-                <div class="hero-controls">
-                    <div class="chart-switch" role="group" aria-label="View on the right of the divider" data-switch data-js-only>
-                        <button type="button" value="scah" data-labels="RGB|Scharr" aria-pressed="true">SCAH</button>
-                        <button type="button" value="rgta" data-labels="RGB|Token regions" aria-pressed="false">RGTA</button>
-                    </div>
-                    <p class="hero-caption" id="hero-caption">
-                        <span data-when="scah"><span class="demo-kicker">SCAH: where to align.</span> The right side shows
-                            the Scharr gradient magnitude of this Wildlife-LT kangaroo frame, a structural cue SCAH injects into RGB
-                            tokens during training.</span><span data-when="rgta"><span class="demo-kicker">RGTA: what
-                            to align.</span> The right side shows the 16 × 16 search tokens RGTA groups around the kangaroo: green
-                            tokens overlap its box, a yellow one-token ring forms the boundary, and the rest are background. The
-                            search region is four times the target size, so it runs past the frame edge; the darkened strip on the
-                            left lies outside it.</span><span data-js-only> Drag the divider to compare.</span>
-                    </p>
-                </div>
             </div>
         </div>
     </section>
@@ -141,7 +184,7 @@
         <div class="container section-grid">
             <h2 id="abstract-title">Abstract</h2>
             <div class="section-main prose">
-                <p>
+                <p id="paper-abstract">
                     Generic object trackers typically suffer severe performance degradation when directly deployed for
                     wild animal tracking (WAT), primarily due to significant cross-domain distribution shifts. Further
                     compounding the target localization challenge in WAT are non-rigid animal deformations, frequent
@@ -160,12 +203,10 @@
                     further construct Wildlife-LT, a large-scale labeled long-term wildlife tracking dataset. It
                     comprises 251 video sequences, covers 38 animal categories, and contains 392,362 manually annotated
                     frames, with continuous target trajectories enabling reliable template-search feature matching
-                    across long temporal intervals. Extensive experiments on the WATB benchmark demonstrate that
-                    SRA-WAT consistently outperforms 9 representative base trackers by an average of 2.62 in AUC and
-                    3.67 in Precision. The evaluated trackers cover diverse mainstream architectures, including
-                    single-stream, dual-stream, multi-stage, and state-space-based designs. The universal performance
-                    gains across all tracker variants strongly validate the generalizability and tracker-agnostic
-                    efficacy of our SRA-WAT framework.
+                    across long temporal intervals. Extensive experiments demonstrate that SRA-WAT consistently
+                    outperforms 9 representative base trackers. The universal performance gains across all tracker
+                    variants strongly validate the generalizability and tracker-agnostic efficacy of our SRA-WAT
+                    framework.
                 </p>
             </div>
         </div>
@@ -176,26 +217,22 @@
             <h2 id="method-title">Method</h2>
             <div class="section-main prose">
                 <p>
-                    SRA-WAT performs supervised adaptation from generic source data to Wildlife-LT target data.
-                    Template-search pairs from both domains pass through a shared backbone. SCAH processes the base
-                    tracker's template and search representations, while RGTA operates on its unmodulated final search
-                    representation. This backbone-independent design can be integrated into single-stream, dual-stream,
-                    multi-stage, and state-space trackers.
+                    SRA-WAT performs supervised adaptation from generic tracking datasets to Wildlife-LT. During
+                    training, a shared backbone processes template and search images from both. The framework works
+                    with single-stream, dual-stream, multi-stage, and state-space trackers.
                 </p>
                 <p>
-                    SCAH injects multi-channel Scharr cues into RGB tokens through learnable modulation, confines
-                    adversarial alignment to search representations, and uses source template-search pairs to preserve
-                    category information. RGTA partitions search tokens into foreground, boundary, and background
-                    regions, aligns their prototype distributions using multi-kernel MMD with source-domain
-                    stop-gradient anchors, and preserves foreground-background separation. At inference, SCAH and RGTA
-                    are disabled, leaving the base tracker's inference pipeline, parameter size, FLOPs, and FPS
-                    unchanged.
+                    SCAH uses Scharr gradients to modulate template and search features. It applies adversarial
+                    alignment only to search features and uses source-domain pairs to preserve category information.
+                    RGTA works directly on the unmodulated search features. It aligns foreground, boundary, and
+                    background prototypes separately using multi-kernel MMD, with the source prototypes held fixed
+                    for this loss. A separate loss keeps foreground and background prototypes distinct.
                 </p>
             </div>
         </div>
 
         <div class="container">
-            <figure class="figure figure-wide framework" data-state="training">
+            <figure class="figure framework" data-state="training">
                 <div class="chart-switch framework-switch" role="group" aria-label="Pipeline shown in the figure"
                      data-switch data-js-only>
                     <button type="button" value="training" aria-pressed="true">Training</button>
@@ -206,39 +243,25 @@
                         <img src="assets/figures/framework.svg" width="1011" height="668" loading="lazy"
                              alt="Overview of SRA-WAT, showing joint source- and target-domain tracking supervision, the structural cue alignment head, and region-guided token alignment.">
                         <span class="framework-overlay" aria-hidden="true">
-                            <span class="framework-mask" style="--x: 50.4%; --y: 34.3%; --w: 34.1%; --h: 20.9%; --delay: 0ms"></span>
-                            <span class="framework-mask" style="--x: 50.4%; --y: 55.95%; --w: 34.1%; --h: 44.05%; --delay: 0ms"></span>
-                            <span class="framework-mask" style="--x: 48.6%; --y: 61.5%; --w: 2.05%; --h: 9%; --delay: 0ms"></span>
-                            <span class="framework-mask" style="--x: 86.2%; --y: 0%; --w: 13.8%; --h: 9.2%; --delay: 120ms"></span>
-                            <span class="framework-mask" style="--x: 86.2%; --y: 12.7%; --w: 13.8%; --h: 87.3%; --delay: 120ms"></span>
+                            <span class="framework-mask"
+                                  style="--x: 50.4%; --y: 34.3%; --w: 34.1%; --h: 20.9%; --delay: 0ms"></span>
+                            <span class="framework-mask"
+                                  style="--x: 50.4%; --y: 55.95%; --w: 34.1%; --h: 44.05%; --delay: 0ms"></span>
+                            <span class="framework-mask"
+                                  style="--x: 48.6%; --y: 61.5%; --w: 2.05%; --h: 9%; --delay: 0ms"></span>
+                            <span class="framework-mask"
+                                  style="--x: 86.2%; --y: 0%; --w: 13.8%; --h: 9.2%; --delay: 120ms"></span>
+                            <span class="framework-mask"
+                                  style="--x: 86.2%; --y: 12.7%; --w: 13.8%; --h: 87.3%; --delay: 120ms"></span>
                             <span class="framework-note">Removed at inference</span>
                         </span>
                     </div>
                 </div>
                 <figcaption>
-                    <span data-when="training">Overview of SRA-WAT. Source- and target-domain template-search pairs share the base tracker; SCAH and RGTA provide complementary training-only adaptation objectives.</span><span data-when="inference">At
-                        inference, SCAH, RGTA and the training objectives are dropped, so the base tracker runs with its
-                        original parameters, FLOPs and FPS.</span>
+                    <span data-when="training">During training, the tracking head, SCAH, and RGTA all update the shared backbone.</span>
+                    <span data-when="inference">At inference, only the original tracking branch remains. The adapted backbone runs without SCAH or RGTA.</span>
                 </figcaption>
             </figure>
-
-            <ul class="notes-list" aria-label="SRA-WAT framework highlights">
-                <li>
-                    <h3>Shared tracking backbone</h3>
-                    <p>Source-domain and Wildlife-LT template-search pairs train the same base tracker with supervised
-                        localization objectives.</p>
-                </li>
-                <li>
-                    <h3>Complementary alignment</h3>
-                    <p>SCAH determines where alignment operates through structure-guided search alignment, while RGTA
-                        determines what is aligned through foreground, boundary, and background prototypes.</p>
-                </li>
-                <li>
-                    <h3>Zero inference overhead</h3>
-                    <p>SCAH and RGTA are disabled after training, preserving the base tracker's original inference
-                        pipeline, parameter size, FLOPs, and FPS.</p>
-                </li>
-            </ul>
         </div>
     </section>
 
@@ -248,22 +271,24 @@
             <div class="section-main">
                 <div class="prose">
                     <p>
-                        On WATB, source-only DeiT-Tiny achieves 47.61% AUC and 51.96% Precision. Direct training with
-                        Wildlife-LT increases these scores to 48.54% and 53.03%. With SRA-WAT, they further increase to
-                        50.43% and 56.12%, corresponding to gains of 2.82 and 4.16 points over source-only training and
-                        additional gains of 1.89 and 3.09 points over direct target-domain data mixing. Across the nine
-                        evaluated trackers, direct Wildlife-LT training yields mean gains of 1.35 AUC points and 2.27
-                        Precision points, whereas SRA-WAT increases the mean gains to 2.62 and 3.67 points—an additional
-                        1.27 AUC and 1.40 Precision points.
+                        All three settings use 60,000 template-search pairs per epoch. Base uses only source-domain
+                        pairs. Both +Wildlife-LT and +SRA-WAT use 30,000 source pairs and 30,000 Wildlife-LT pairs.
+                        We use the same SRA-WAT hyperparameters for all nine trackers.
+                    </p>
+                    <p>
+                        SRA-WAT improves all nine trackers on WATB. Compared with source-only training, it raises
+                        AUC by 2.62 percentage points and precision by 3.67 points on average. Mixing in Wildlife-LT
+                        alone raises these scores by 1.35 and 2.27 points, so the two alignment modules add a
+                        further 1.27 and 1.40 points.
                     </p>
                 </div>
 
-                <figure class="chart" data-chart data-state="auc" aria-labelledby="chart-title">
+                <figure class="chart" data-chart data-js-only data-state="auc" aria-labelledby="chart-title">
                     <div class="chart-head">
                         <h3 class="chart-title" id="chart-title">
                             <span data-when="auc">AUC</span><span data-when="p">Precision</span> on WATB (%)
                         </h3>
-                        <div class="chart-switch" role="group" aria-label="Metric shown in the chart" data-switch data-js-only>
+                        <div class="chart-switch" role="group" aria-label="Metric shown in the chart" data-switch>
                             <button type="button" value="auc" aria-pressed="true">AUC</button>
                             <button type="button" value="p" aria-pressed="false">Precision</button>
                         </div>
@@ -283,75 +308,47 @@
                             <span class="chart-tick" data-when="p" style="--v: 60"><span>60</span></span>
                             <span class="chart-tick" data-when="p" style="--v: 65"><span>65</span></span>
                         </div>
-                        <ul class="chart-rows">
-                            <li class="chart-row" style="--i: 0; --auc-base: 47.61; --auc-wl: 48.54; --auc-ours: 50.43; --p-base: 51.96; --p-wl: 53.03; --p-ours: 56.12">
-                                <span class="chart-name">DeiT-Tiny</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">50.43</span><span data-when="p">56.12</span></span></span>
+                        <ul class="chart-rows"></ul>
+                        <template>
+                            <li class="chart-row">
+                                <span class="chart-name"></span>
+                                <span class="chart-track">
+                                    <span class="chart-span"></span>
+                                    <span class="mark mark-base"></span>
+                                    <span class="mark mark-wl"></span>
+                                    <span class="mark mark-ours"></span>
+                                    <span class="chart-value"></span>
+                                </span>
                             </li>
-                            <li class="chart-row" style="--i: 1; --auc-base: 50.86; --auc-wl: 51.54; --auc-ours: 52.86; --p-base: 57.13; --p-wl: 58.07; --p-ours: 60.71">
-                                <span class="chart-name">SpikeTrack</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">52.86</span><span data-when="p">60.71</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 2; --auc-base: 52.42; --auc-wl: 52.47; --auc-ours: 54.92; --p-base: 61.72; --p-wl: 62.05; --p-ours: 63.18">
-                                <span class="chart-name">SSTrack</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">54.92</span><span data-when="p">63.18</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 3; --auc-base: 51.16; --auc-wl: 52.65; --auc-ours: 53.12; --p-base: 56.65; --p-wl: 59.49; --p-ours: 59.89">
-                                <span class="chart-name">LMTrack</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">53.12</span><span data-when="p">59.89</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 4; --auc-base: 53.57; --auc-wl: 56.25; --auc-ours: 57.56; --p-base: 59.36; --p-wl: 63.83; --p-ours: 65.41">
-                                <span class="chart-name">MCITrack-B</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">57.56</span><span data-when="p">65.41</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 5; --auc-base: 49.12; --auc-wl: 49.91; --auc-ours: 51.66; --p-base: 54.02; --p-wl: 54.96; --p-ours: 56.87">
-                                <span class="chart-name">AsymTrack-T</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">51.66</span><span data-when="p">56.87</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 6; --auc-base: 55.09; --auc-wl: 56.52; --auc-ours: 57.32; --p-base: 61.48; --p-wl: 64.54; --p-ours: 65.15">
-                                <span class="chart-name">ODTrack-B</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">57.32</span><span data-when="p">65.15</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 7; --auc-base: 48.85; --auc-wl: 50.83; --auc-ours: 51.25; --p-base: 52.97; --p-wl: 55.96; --p-ours: 56.51">
-                                <span class="chart-name">OSTrack-B</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">51.25</span><span data-when="p">56.51</span></span></span>
-                            </li>
-                            <li class="chart-row" style="--i: 8; --auc-base: 45.45; --auc-wl: 47.58; --auc-ours: 48.57; --p-base: 48.61; --p-wl: 52.40; --p-ours: 53.11">
-                                <span class="chart-name">TrackingMamba</span>
-                                <span class="chart-track"><span class="chart-span"></span><span class="mark mark-base"></span><span class="mark mark-wl"></span><span class="mark mark-ours"></span><span class="chart-value"><span data-when="auc">48.57</span><span data-when="p">53.11</span></span></span>
-                            </li>
-                        </ul>
+                        </template>
                     </div>
-                    <figcaption>
-                        Every tracker improves with SRA-WAT. Mean gains over Base are +2.62 AUC and +3.67 Precision,
-                        against +1.35 and +2.27 from adding Wildlife-LT alone. Exact values are in the table below.
-                    </figcaption>
+                    <figcaption>The numbers beside the dots show each tracker’s score with SRA-WAT.</figcaption>
                 </figure>
             </div>
         </div>
 
         <div class="container">
             <p class="table-caption" id="results-caption">
-                Comparison on WATB. P denotes precision. ΔAUC and ΔP report absolute percentage-point gains over the
-                corresponding Base model, with relative gains shown in parentheses.
+                AUC and precision (P) are percentages. ΔAUC and ΔP show gains over Base in percentage points.
+                Relative gains appear in parentheses.
             </p>
-            <div class="table-wrap" role="region" aria-labelledby="results-caption" tabindex="0">
-                <table class="results-table" aria-labelledby="results-caption">
+            <div class="table-wrap" role="region" aria-labelledby="results-title results-caption" tabindex="0">
+                <table class="results-table" aria-labelledby="results-title results-caption">
                     <thead>
                     <tr>
-                        <th scope="col">Tracker</th>
-                        <th scope="col">Publication</th>
-                        <th scope="col">Training setting</th>
-                        <th scope="col">AUC (%)</th>
-                        <th scope="col">P (%)</th>
+                        <th scope="col">Setting</th>
+                        <th scope="col">AUC</th>
+                        <th scope="col">P</th>
                         <th scope="col">ΔAUC</th>
                         <th scope="col">ΔP</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">DeiT-Tiny</th>
-                        <td class="venue" rowspan="3">—</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>DeiT-Tiny</strong></span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>47.61</td>
                         <td>51.96</td>
@@ -372,10 +369,13 @@
                         <td>+2.82 <span class="rel">(+5.92%)</span></td>
                         <td>+4.16 <span class="rel">(+8.01%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">SpikeTrack</th>
-                        <td class="venue" rowspan="3">CVPR '26</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>SpikeTrack</strong> CVPR '26</span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>50.86</td>
                         <td>57.13</td>
@@ -396,10 +396,13 @@
                         <td>+2.00 <span class="rel">(+3.93%)</span></td>
                         <td>+3.58 <span class="rel">(+6.27%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">SSTrack</th>
-                        <td class="venue" rowspan="3">IJCAI '25</td>
+                        <th scope="rowgroup" colspan="5"><span
+                                class="tracker-name"><strong>SSTrack</strong> IJCAI '25</span></th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>52.42</td>
                         <td>61.72</td>
@@ -420,10 +423,13 @@
                         <td>+2.50 <span class="rel">(+4.77%)</span></td>
                         <td>+1.46 <span class="rel">(+2.37%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">LMTrack</th>
-                        <td class="venue" rowspan="3">AAAI '25</td>
+                        <th scope="rowgroup" colspan="5"><span
+                                class="tracker-name"><strong>LMTrack</strong> AAAI '25</span></th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>51.16</td>
                         <td>56.65</td>
@@ -444,10 +450,13 @@
                         <td>+1.96 <span class="rel">(+3.83%)</span></td>
                         <td>+3.24 <span class="rel">(+5.72%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">MCITrack-B</th>
-                        <td class="venue" rowspan="3">AAAI '25</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>MCITrack-B</strong> AAAI '25</span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>53.57</td>
                         <td>59.36</td>
@@ -468,10 +477,13 @@
                         <td>+3.99 <span class="rel">(+7.45%)</span></td>
                         <td>+6.05 <span class="rel">(+10.19%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">AsymTrack-T</th>
-                        <td class="venue" rowspan="3">AAAI '25</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>AsymTrack-T</strong> AAAI '25</span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>49.12</td>
                         <td>54.02</td>
@@ -492,10 +504,13 @@
                         <td>+2.54 <span class="rel">(+5.17%)</span></td>
                         <td>+2.85 <span class="rel">(+5.28%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">ODTrack-B</th>
-                        <td class="venue" rowspan="3">AAAI '24</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>ODTrack-B</strong> AAAI '24</span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>55.09</td>
                         <td>61.48</td>
@@ -516,10 +531,13 @@
                         <td>+2.23 <span class="rel">(+4.05%)</span></td>
                         <td>+3.67 <span class="rel">(+5.97%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">OSTrack-B</th>
-                        <td class="venue" rowspan="3">ECCV '22</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>OSTrack-B</strong> ECCV '22</span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>48.85</td>
                         <td>52.97</td>
@@ -540,10 +558,13 @@
                         <td>+2.40 <span class="rel">(+4.91%)</span></td>
                         <td>+3.54 <span class="rel">(+6.68%)</span></td>
                     </tr>
-
+                    </tbody>
+                    <tbody>
                     <tr>
-                        <th class="tracker-name" scope="rowgroup" rowspan="3">TrackingMamba</th>
-                        <td class="venue" rowspan="3">IEEE JSTARS '24</td>
+                        <th scope="rowgroup" colspan="5"><span class="tracker-name"><strong>TrackingMamba</strong> IEEE JSTARS '24</span>
+                        </th>
+                    </tr>
+                    <tr>
                         <th scope="row">Base</th>
                         <td>45.45</td>
                         <td>48.61</td>
@@ -576,28 +597,49 @@
             <div class="section-main">
                 <div class="prose">
                     <p>
-                        Wildlife-LT is a labeled long-term target-domain dataset for supervised domain-adaptive
-                        tracking. It has no sequence overlap with WATB, AnimalTrack, or Wildlife2024 and provides
-                        frame-level axis-aligned bounding boxes, visibility states, and category labels for reliable
-                        template-search sampling and region-aware alignment.
+                        Wildlife-LT is a dataset for long-term single-object tracking in wildlife videos.
+                        In SRA-WAT, we used Wildlife-LT for supervised domain adaptation and WATB for evaluation.
+                        Wildlife-LT has no predefined training, validation, or test split.
+                    </p>
+                    <p>
+                        <strong>Dataset update.</strong> The paper reports 251 sequences and 392,362 frames.
+                        We have since added two sequences and corrected annotation errors.
                     </p>
                 </div>
 
                 <dl class="stats" aria-label="Wildlife-LT statistics">
-                    <div class="stat"><dt>sequences</dt><dd>251</dd></div>
-                    <div class="stat"><dt>animal categories</dt><dd>38</dd></div>
-                    <div class="stat"><dt>annotated frames</dt><dd>392,362</dd></div>
-                    <div class="stat"><dt>average frames per sequence</dt><dd>1,563.2</dd></div>
-                    <div class="stat"><dt>median frames per sequence</dt><dd>1,399.0</dd></div>
-                    <div class="stat"><dt>sequences longer than 1,000 frames</dt><dd>200</dd></div>
+                    <div class="stat">
+                        <dt>sequences</dt>
+                        <dd>253</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>animal categories</dt>
+                        <dd>38</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>annotated frames</dt>
+                        <dd>400,156</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>average frames per sequence</dt>
+                        <dd>1,581.6</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>median frames per sequence</dt>
+                        <dd>1,412</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>sequences longer than 1,000 frames</dt>
+                        <dd>203</dd>
+                    </div>
                 </dl>
 
                 <figure class="figure figure-pie">
                     <div class="plate">
-                        <img src="assets/figures/wildlife-lt-category-pie.svg" width="692" height="393" loading="lazy"
+                        <img src="assets/figures/wildlife-lt-category-pie.svg" width="568" height="384" loading="lazy"
                              alt="Wildlife-LT category distribution">
                     </div>
-                    <figcaption>Category distribution of the 251 Wildlife-LT sequences across 38 animal categories.</figcaption>
+                    <figcaption>Distribution of the 253 sequences across 38 animal categories.</figcaption>
                 </figure>
             </div>
         </div>
@@ -612,8 +654,8 @@
                 </li>
                 <li>
                     <h3>Long temporal gaps</h3>
-                    <p>All 251 sequences support exact 300-frame sampling gaps, and 200 sequences support 1,000-frame
-                        gaps, yielding 306,594 and 144,012 valid visible template-search pairs, respectively.</p>
+                    <p>All 253 sequences support exact 300-frame sampling gaps, and 202 sequences support 1,000-frame
+                        gaps, yielding 314,035 and 149,905 valid visible template-search pairs, respectively.</p>
                 </li>
                 <li>
                     <h3>Diverse natural conditions</h3>
@@ -636,10 +678,17 @@
                         WATB, AnimalTrack, and Wildlife2024 were excluded during dataset collection.
                     </p>
                     <p>
-                        The annotated target is the same individual throughout each sequence, with a fixed definition
-                        of either the whole animal or a designated body part. Bounding boxes tightly enclose the visible
-                        target region. Fully occluded and out-of-view frames retain the last visible box as a
-                        placeholder and carry the corresponding absence flag.
+                        In each sequence, <code>nlp.txt</code> identifies the individual and the region to track,
+                        which can be the whole animal or a body part such as its face. Each row of
+                        <code>groundtruth.txt</code> stores the visible target box as <code>x,y,width,height</code>
+                        in pixels, where <code>x,y</code> is the upper-left corner.
+                    </p>
+                    <p>
+                        The target is visible in 393,202 frames, fully occluded in 3,178 frames, and out of view
+                        in 3,776 frames. A box of <code>0,0,0,0</code> means the target is fully occluded
+                        or outside the frame. The corresponding entry in <code>full_occlusion.txt</code> or
+                        <code>out_of_view.txt</code> is 1. To sample visible frames, select entries where both flags are
+                        0.
                     </p>
                 </div>
             </div>
@@ -649,14 +698,27 @@
             <div class="container section-grid">
                 <h3 id="download-title">Download</h3>
                 <div class="section-main download">
-                    <p>Wildlife-LT is available from Baidu Netdisk. Extraction code: <code>y2Q5</code></p>
-                    <a class="button button-primary" href="https://pan.baidu.com/s/12j4nJa2c09WlHHFfq2TF4A?pwd=y2Q5"
-                       target="_blank" rel="noopener noreferrer">
-                        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>
-                        </svg>
-                        Download Wildlife-LT<span class="visually-hidden"> (opens Baidu Netdisk in a new tab)</span>
-                    </a>
+                    <p>
+                        Download Wildlife-LT from
+                        <a href="https://huggingface.co/datasets/yanziqing25/Wildlife-LT">Hugging Face</a>
+                        under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.
+                        Choose one format. Both contain the same images and annotations.
+                    </p>
+                    <ul>
+                        <li>
+                            <a href="https://huggingface.co/datasets/yanziqing25/Wildlife-LT/tree/main/zip"><strong>Original
+                                files (zip/, 170.35 GiB)</strong></a>
+                            &mdash; Nine split ZIP volumes. Concatenate them into a single archive for
+                            <code>unzip</code>, or extract <code>Wildlife-LT.zip.001</code> directly with 7-Zip.
+                        </li>
+                        <li>
+                            <a href="https://huggingface.co/datasets/yanziqing25/Wildlife-LT/tree/main/lmdb"><strong>LMDB
+                                (lmdb/, 171.10 GiB)</strong></a>
+                            &mdash; One <code>data.mdb</code> file. Move it into
+                            <code>Wildlife-LT/</code> and use a reader that supports on-disk format v3, such as
+                            Python’s <code>lmdb&gt;=3.0.0</code>.
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -666,51 +728,126 @@
                 <h3 id="gallery-title">Representative frames</h3>
                 <div class="section-main prose">
                     <p>
-                        One frame from each of the 38 Wildlife-LT categories, spanning mammals, birds, aquatic animals,
-                        insects, and reptiles. Select a frame to view it at full size.
+                        Select a frame to see a full-size example from any of the 38 Wildlife-LT categories.
                     </p>
                 </div>
             </div>
             <div class="container">
                 <ul class="sheet">
-                    <li><a href="assets/dataset/ant.jpg" data-frame="Ant"><span class="sheet-thumb"><img src="assets/dataset/thumbs/ant.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Ant</span></a></li>
-                    <li><a href="assets/dataset/antelope.jpg" data-frame="Antelope"><span class="sheet-thumb"><img src="assets/dataset/thumbs/antelope.jpg" width="400" height="212" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Antelope</span></a></li>
-                    <li><a href="assets/dataset/barracuda.jpg" data-frame="Barracuda"><span class="sheet-thumb"><img src="assets/dataset/thumbs/barracuda.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Barracuda</span></a></li>
-                    <li><a href="assets/dataset/bear.jpg" data-frame="Bear"><span class="sheet-thumb"><img src="assets/dataset/thumbs/bear.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Bear</span></a></li>
-                    <li><a href="assets/dataset/bee.jpg" data-frame="Bee"><span class="sheet-thumb"><img src="assets/dataset/thumbs/bee.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Bee</span></a></li>
-                    <li><a href="assets/dataset/beetle.jpg" data-frame="Beetle"><span class="sheet-thumb"><img src="assets/dataset/thumbs/beetle.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Beetle</span></a></li>
-                    <li><a href="assets/dataset/bird.jpg" data-frame="Bird"><span class="sheet-thumb"><img src="assets/dataset/thumbs/bird.jpg" width="400" height="215" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Bird</span></a></li>
-                    <li><a href="assets/dataset/boar.jpg" data-frame="Boar"><span class="sheet-thumb"><img src="assets/dataset/thumbs/boar.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Boar</span></a></li>
-                    <li><a href="assets/dataset/butterfly.jpg" data-frame="Butterfly"><span class="sheet-thumb"><img src="assets/dataset/thumbs/butterfly.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Butterfly</span></a></li>
-                    <li><a href="assets/dataset/cattle.jpg" data-frame="Cattle"><span class="sheet-thumb"><img src="assets/dataset/thumbs/cattle.jpg" width="400" height="252" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Cattle</span></a></li>
-                    <li><a href="assets/dataset/chameleon.jpg" data-frame="Chameleon"><span class="sheet-thumb"><img src="assets/dataset/thumbs/chameleon.jpg" width="400" height="160" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Chameleon</span></a></li>
-                    <li><a href="assets/dataset/cheetah.jpg" data-frame="Cheetah"><span class="sheet-thumb"><img src="assets/dataset/thumbs/cheetah.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Cheetah</span></a></li>
-                    <li><a href="assets/dataset/clownfish.jpg" data-frame="Clownfish"><span class="sheet-thumb"><img src="assets/dataset/thumbs/clownfish.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Clownfish</span></a></li>
-                    <li><a href="assets/dataset/crab.jpg" data-frame="Crab"><span class="sheet-thumb"><img src="assets/dataset/thumbs/crab.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Crab</span></a></li>
-                    <li><a href="assets/dataset/deer.jpg" data-frame="Deer"><span class="sheet-thumb"><img src="assets/dataset/thumbs/deer.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Deer</span></a></li>
-                    <li><a href="assets/dataset/dragonfly.jpg" data-frame="Dragonfly"><span class="sheet-thumb"><img src="assets/dataset/thumbs/dragonfly.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Dragonfly</span></a></li>
-                    <li><a href="assets/dataset/duck.jpg" data-frame="Duck"><span class="sheet-thumb"><img src="assets/dataset/thumbs/duck.jpg" width="400" height="178" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Duck</span></a></li>
-                    <li><a href="assets/dataset/elephant.jpg" data-frame="Elephant"><span class="sheet-thumb"><img src="assets/dataset/thumbs/elephant.jpg" width="400" height="230" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Elephant</span></a></li>
-                    <li><a href="assets/dataset/fox.jpg" data-frame="Fox"><span class="sheet-thumb"><img src="assets/dataset/thumbs/fox.jpg" width="400" height="170" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Fox</span></a></li>
-                    <li><a href="assets/dataset/frog.jpg" data-frame="Frog"><span class="sheet-thumb"><img src="assets/dataset/thumbs/frog.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Frog</span></a></li>
-                    <li><a href="assets/dataset/jellyfish.jpg" data-frame="Jellyfish"><span class="sheet-thumb"><img src="assets/dataset/thumbs/jellyfish.jpg" width="400" height="226" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Jellyfish</span></a></li>
-                    <li><a href="assets/dataset/kangaroo.jpg" data-frame="Kangaroo"><span class="sheet-thumb"><img src="assets/dataset/thumbs/kangaroo.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Kangaroo</span></a></li>
-                    <li><a href="assets/dataset/lion.jpg" data-frame="Lion"><span class="sheet-thumb"><img src="assets/dataset/thumbs/lion.jpg" width="400" height="227" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Lion</span></a></li>
-                    <li><a href="assets/dataset/locust.jpg" data-frame="Locust"><span class="sheet-thumb"><img src="assets/dataset/thumbs/locust.jpg" width="400" height="230" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Locust</span></a></li>
-                    <li><a href="assets/dataset/magpie.jpg" data-frame="Magpie"><span class="sheet-thumb"><img src="assets/dataset/thumbs/magpie.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Magpie</span></a></li>
-                    <li><a href="assets/dataset/mantis.jpg" data-frame="Mantis"><span class="sheet-thumb"><img src="assets/dataset/thumbs/mantis.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Mantis</span></a></li>
-                    <li><a href="assets/dataset/monkey.jpg" data-frame="Monkey"><span class="sheet-thumb"><img src="assets/dataset/thumbs/monkey.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Monkey</span></a></li>
-                    <li><a href="assets/dataset/pigeon.jpg" data-frame="Pigeon"><span class="sheet-thumb"><img src="assets/dataset/thumbs/pigeon.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Pigeon</span></a></li>
-                    <li><a href="assets/dataset/ray.jpg" data-frame="Ray"><span class="sheet-thumb"><img src="assets/dataset/thumbs/ray.jpg" width="400" height="224" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Ray</span></a></li>
-                    <li><a href="assets/dataset/seagull.jpg" data-frame="Seagull"><span class="sheet-thumb"><img src="assets/dataset/thumbs/seagull.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Seagull</span></a></li>
-                    <li><a href="assets/dataset/sepia-latimanus.jpg" data-frame="Sepia-Latimanus"><span class="sheet-thumb"><img src="assets/dataset/thumbs/sepia-latimanus.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Sepia-Latimanus</span></a></li>
-                    <li><a href="assets/dataset/snail.jpg" data-frame="Snail"><span class="sheet-thumb"><img src="assets/dataset/thumbs/snail.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Snail</span></a></li>
-                    <li><a href="assets/dataset/snake.jpg" data-frame="Snake"><span class="sheet-thumb"><img src="assets/dataset/thumbs/snake.jpg" width="400" height="216" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Snake</span></a></li>
-                    <li><a href="assets/dataset/spider.jpg" data-frame="Spider"><span class="sheet-thumb"><img src="assets/dataset/thumbs/spider.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Spider</span></a></li>
-                    <li><a href="assets/dataset/squirrel.jpg" data-frame="Squirrel"><span class="sheet-thumb"><img src="assets/dataset/thumbs/squirrel.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Squirrel</span></a></li>
-                    <li><a href="assets/dataset/turtle.jpg" data-frame="Turtle"><span class="sheet-thumb"><img src="assets/dataset/thumbs/turtle.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Turtle</span></a></li>
-                    <li><a href="assets/dataset/wildcat.jpg" data-frame="Wildcat"><span class="sheet-thumb"><img src="assets/dataset/thumbs/wildcat.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Wildcat</span></a></li>
-                    <li><a href="assets/dataset/wolf.jpg" data-frame="Wolf"><span class="sheet-thumb"><img src="assets/dataset/thumbs/wolf.jpg" width="400" height="225" loading="lazy" decoding="async" alt=""></span><span class="sheet-name">Wolf</span></a></li>
+                    <li><a href="assets/dataset/ant.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/ant.jpg" width="400" height="225" loading="lazy" decoding="async"
+                            alt=""></span><span class="sheet-name">Ant</span></a></li>
+                    <li><a href="assets/dataset/antelope.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/antelope.jpg" width="400" height="212" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Antelope</span></a></li>
+                    <li><a href="assets/dataset/barracuda.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/barracuda.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Barracuda</span></a></li>
+                    <li><a href="assets/dataset/bear.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/bear.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Bear</span></a></li>
+                    <li><a href="assets/dataset/bee.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/bee.jpg" width="400" height="225" loading="lazy" decoding="async"
+                            alt=""></span><span class="sheet-name">Bee</span></a></li>
+                    <li><a href="assets/dataset/beetle.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/beetle.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Beetle</span></a></li>
+                    <li><a href="assets/dataset/bird.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/bird.jpg" width="400" height="215" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Bird</span></a></li>
+                    <li><a href="assets/dataset/boar.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/boar.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Boar</span></a></li>
+                    <li><a href="assets/dataset/butterfly.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/butterfly.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Butterfly</span></a></li>
+                    <li><a href="assets/dataset/cattle.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/cattle.jpg" width="400" height="252" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Cattle</span></a></li>
+                    <li><a href="assets/dataset/chameleon.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/chameleon.jpg" width="400" height="160" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Chameleon</span></a></li>
+                    <li><a href="assets/dataset/cheetah.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/cheetah.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Cheetah</span></a></li>
+                    <li><a href="assets/dataset/clownfish.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/clownfish.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Clownfish</span></a></li>
+                    <li><a href="assets/dataset/crab.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/crab.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Crab</span></a></li>
+                    <li><a href="assets/dataset/deer.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/deer.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Deer</span></a></li>
+                    <li><a href="assets/dataset/dragonfly.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/dragonfly.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Dragonfly</span></a></li>
+                    <li><a href="assets/dataset/duck.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/duck.jpg" width="400" height="178" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Duck</span></a></li>
+                    <li><a href="assets/dataset/elephant.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/elephant.jpg" width="400" height="230" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Elephant</span></a></li>
+                    <li><a href="assets/dataset/fox.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/fox.jpg" width="400" height="170" loading="lazy" decoding="async"
+                            alt=""></span><span class="sheet-name">Fox</span></a></li>
+                    <li><a href="assets/dataset/frog.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/frog.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Frog</span></a></li>
+                    <li><a href="assets/dataset/jellyfish.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/jellyfish.jpg" width="400" height="226" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Jellyfish</span></a></li>
+                    <li><a href="assets/dataset/kangaroo.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/kangaroo.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Kangaroo</span></a></li>
+                    <li><a href="assets/dataset/lion.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/lion.jpg" width="400" height="227" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Lion</span></a></li>
+                    <li><a href="assets/dataset/locust.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/locust.jpg" width="400" height="230" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Locust</span></a></li>
+                    <li><a href="assets/dataset/magpie.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/magpie.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Magpie</span></a></li>
+                    <li><a href="assets/dataset/mantis.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/mantis.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Mantis</span></a></li>
+                    <li><a href="assets/dataset/monkey.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/monkey.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Monkey</span></a></li>
+                    <li><a href="assets/dataset/pigeon.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/pigeon.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Pigeon</span></a></li>
+                    <li><a href="assets/dataset/ray.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/ray.jpg" width="400" height="224" loading="lazy" decoding="async"
+                            alt=""></span><span class="sheet-name">Ray</span></a></li>
+                    <li><a href="assets/dataset/seagull.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/seagull.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Seagull</span></a></li>
+                    <li><a href="assets/dataset/sepia-latimanus.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/sepia-latimanus.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Sepia-Latimanus</span></a></li>
+                    <li><a href="assets/dataset/snail.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/snail.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Snail</span></a></li>
+                    <li><a href="assets/dataset/snake.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/snake.jpg" width="400" height="216" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Snake</span></a></li>
+                    <li><a href="assets/dataset/spider.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/spider.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Spider</span></a></li>
+                    <li><a href="assets/dataset/squirrel.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/squirrel.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Squirrel</span></a></li>
+                    <li><a href="assets/dataset/turtle.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/turtle.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Turtle</span></a></li>
+                    <li><a href="assets/dataset/wildcat.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/wildcat.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Wildcat</span></a></li>
+                    <li><a href="assets/dataset/wolf.jpg"><span class="sheet-thumb"><img
+                            src="assets/dataset/thumbs/wolf.jpg" width="400" height="225" loading="lazy"
+                            decoding="async" alt=""></span><span class="sheet-name">Wolf</span></a></li>
                 </ul>
             </div>
         </section>
@@ -721,43 +858,75 @@
                 <div class="section-main">
                     <div class="prose">
                         <p>
-                            The most frequent Wildlife-LT challenges are deformation, out-of-plane rotation, camera
-                            motion, scale variation, and partial occlusion, occurring in 223, 200, 165, 160, and 158
-                            sequences, respectively. Similar-object interference occurs in 109 sequences.
+                            Each sequence has 11 binary flags in <code>attribute.txt</code>. Both charts follow
+                            the file order clockwise from IV at the top.
+                            Deformation (232 sequences) and out-of-plane rotation (218) occur together in 207 sequences.
+                            For frame-level visibility, use the two <a href="#annotation">visibility files</a>.
                         </p>
                     </div>
-                    <div class="figure-pair figure-pair-square">
+                    <div class="figure-pair">
                         <figure class="figure">
                             <div class="plate">
-                                <img src="assets/figures/wildlife-lt-attribute-radar.svg" width="301" height="292" loading="lazy"
+                                <img src="assets/figures/wildlife-lt-attribute-radar.svg" width="448" height="358"
+                                     loading="lazy"
                                      alt="Wildlife-LT challenge attribute radar chart">
                             </div>
-                            <figcaption>Distribution of 11 challenge attributes over 251 Wildlife-LT sequences.</figcaption>
+                            <figcaption>Number of sequences with each challenge, out of 253.</figcaption>
                         </figure>
                         <figure class="figure">
                             <div class="plate">
-                                <img src="assets/figures/wildlife-lt-attribute-chord.svg" width="273" height="273" loading="lazy"
+                                <img src="assets/figures/wildlife-lt-attribute-chord.svg" width="418" height="374"
+                                     loading="lazy"
                                      alt="Wildlife-LT challenge attribute co-occurrence chord diagram">
                             </div>
-                            <figcaption>Pairwise co-occurrence of the 11 challenge attributes in Wildlife-LT.</figcaption>
+                            <figcaption>How often two challenges occur in the same sequence.</figcaption>
                         </figure>
                     </div>
-                    <p class="glossary-intro">
-                        We annotate sequences at the sequence level for the 11 challenge attributes represented in
-                        Wildlife-LT.
-                    </p>
                     <dl class="glossary" aria-label="Challenge attribute abbreviations">
-                        <div><dt>IV</dt><dd>Illumination variation during tracking.</dd></div>
-                        <div><dt>IPR</dt><dd>In-plane rotation of the target.</dd></div>
-                        <div><dt>OPR</dt><dd>Out-of-plane rotation of the target.</dd></div>
-                        <div><dt>DEF</dt><dd>Deformation or shape change of the target.</dd></div>
-                        <div><dt>SV</dt><dd>Target scale variation outside the interval [0.5, 2].</dd></div>
-                        <div><dt>CM</dt><dd>Camera switching or sudden camera motion.</dd></div>
-                        <div><dt>OV</dt><dd>Out-of-view target disappearance.</dd></div>
-                        <div><dt>FOC</dt><dd>Full occlusion of the target.</dd></div>
-                        <div><dt>POC</dt><dd>Partial occlusion of the target.</dd></div>
-                        <div><dt>SOB</dt><dd>Similar objects appearing in the background.</dd></div>
-                        <div><dt>MB</dt><dd>Motion blur caused by camera shake or target motion.</dd></div>
+                        <div>
+                            <dt>IV</dt>
+                            <dd>Illumination variation during tracking.</dd>
+                        </div>
+                        <div>
+                            <dt>IPR</dt>
+                            <dd>In-plane rotation of the target.</dd>
+                        </div>
+                        <div>
+                            <dt>OPR</dt>
+                            <dd>Out-of-plane rotation of the target.</dd>
+                        </div>
+                        <div>
+                            <dt>DEF</dt>
+                            <dd>Deformation or shape change of the target.</dd>
+                        </div>
+                        <div>
+                            <dt>SV</dt>
+                            <dd>Target scale variation outside the interval [0.5, 2].</dd>
+                        </div>
+                        <div>
+                            <dt>CM</dt>
+                            <dd>Camera switching or sudden camera motion.</dd>
+                        </div>
+                        <div>
+                            <dt>OV</dt>
+                            <dd>Out-of-view target disappearance.</dd>
+                        </div>
+                        <div>
+                            <dt>FOC</dt>
+                            <dd>Full occlusion of the target.</dd>
+                        </div>
+                        <div>
+                            <dt>POC</dt>
+                            <dd>Partial occlusion of the target.</dd>
+                        </div>
+                        <div>
+                            <dt>SOB</dt>
+                            <dd>Similar objects appearing in the background.</dd>
+                        </div>
+                        <div>
+                            <dt>MB</dt>
+                            <dd>Motion blur caused by camera shake or target motion.</dd>
+                        </div>
                     </dl>
                 </div>
             </div>
@@ -780,12 +949,12 @@
                         <span data-copy-label>Copy</span><span class="visually-hidden"> BibTeX</span>
                     </button>
                     <span class="visually-hidden" role="status" data-copy-status></span>
-                    <pre class="bibtex" tabindex="0" aria-label="BibTeX entry"><code id="bibtex-code">@misc{srawat2026wildlifelt,
-  title  = {Toward a General Structure- and Region-Aware Domain Adaptation Framework for Wild Animal Tracking},
-  author = {Yan, Ziqing and Wang, Fasheng and Wang, Mengyin and Shi, Zhan and Chen, Fangmei and Li, Haojie},
-  year   = {2026},
-  url    = {https://yanziqing25.github.io/SRA-WAT},
-  note   = {Project page and code repository}
+                    <pre class="bibtex" tabindex="0" aria-label="BibTeX entry"><code id="bibtex-code">@inproceedings{yan2027srawat,
+  title     = {Toward a General Structure- and Region-Aware Domain Adaptation Framework for Wild Animal Tracking},
+  author    = {Yan, Ziqing and Wang, Fasheng and Wang, Mengyin and Shi, Zhan and Chen, Fangmei and Li, Haojie},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  url       = {https://yanziqing25.github.io/SRA-WAT}
 }</code></pre>
                 </div>
             </div>
